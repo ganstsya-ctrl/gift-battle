@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://telegram.org"></script>
+    <style>
+        body { background: #1a1a1a; color: white; text-align: center; font-family: sans-serif; }
+        .balance { font-size: 24px; color: #f4d03f; margin: 20px; }
+        .btn { background: #0088cc; border: none; padding: 15px 30px; color: white; border-radius: 10px; font-size: 18px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>🎁 GIFT BATTLE SIM</h1>
+    <div class="balance">Баланс: ∞ ⭐</div>
+    <button class="btn" onclick="openCase()">Открыть кейс</button>
+    <p id="result"></p>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // Развернуть на весь экран
+
+        function openCase() {
+            const gifts = ["NFT Кот 🐱", "Золотая Звезда ⭐", "Секретный Бокс 📦"];
+            const win = gifts[Math.floor(Math.random() * gifts.length)];
+            document.getElementById("result").innerText = "Выпало: " + win;
+        }
+    </script>
+</body>
+</html>
